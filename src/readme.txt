@@ -5,7 +5,7 @@ Tags: accessibility, wcag, a11y, section508, alt text
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 Text Domain: wp-accessibility
 License: GPLv2
 
@@ -87,6 +87,12 @@ WP Accessibility includes a statistics collection feature to help you identify h
 = Future =
 
 [Suggest a change!](https://github.com/joedolson/wp-accessibility/issues/)
+
+= 2.4.6 =
+
+* Updates to comply with the PHPCS Extras rule set.
+* Bug fix: Prevent PHP error if post or post parent is not an object in longdesc.
+* Bug fix: Add metaboxes on the add_meta_boxes hook.
 
 = 2.4.5 =
 
