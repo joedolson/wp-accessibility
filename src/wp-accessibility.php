@@ -55,7 +55,7 @@ if ( 'off' !== get_option( 'wpa_track_stats' ) ) {
 	require_once __DIR__ . '/wp-accessibility-stats.php';
 }
 
-define( 'WP_ACCESSIBILITY_VERSION', '2.4.5' );
+define( 'WP_ACCESSIBILITY_VERSION', '2.4.6' );
 
 register_activation_hook( __FILE__, 'wpa_install' );
 
