@@ -16,11 +16,11 @@
  * Text Domain: wp-accessibility
  * License:     GPL-2.0+
  * License URI: http://www.gnu.org/license/gpl-2.0.txt
- * Version: 2.4.6
+ * Version: 2.4.7
  */
 
 /*
-	Copyright 2012-2026  Joe Dolson (email : joe@joedolson.com)
+	Copyright 2012-2027  Joe Dolson (email : joe@joedolson.com)
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -55,7 +55,7 @@ if ( 'off' !== get_option( 'wpa_track_stats' ) ) {
 	require_once __DIR__ . '/wp-accessibility-stats.php';
 }
 
-define( 'WP_ACCESSIBILITY_VERSION', '2.4.6' );
+define( 'WP_ACCESSIBILITY_VERSION', '2.4.7' );
 
 register_activation_hook( __FILE__, 'wpa_install' );
 

@@ -3,9 +3,9 @@ Contributors: joedolson
 Donate link: https://www.joedolson.com/donate/
 Tags: accessibility, wcag, a11y, section508, alt text
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.4.6
+Stable tag: 2.4.7
 Text Domain: wp-accessibility
 License: GPLv2
 
@@ -87,6 +87,12 @@ WP Accessibility includes a statistics collection feature to help you identify h
 = Future =
 
 [Suggest a change!](https://github.com/joedolson/wp-accessibility/issues/)
+
+= 2.4.7 =
+
+* Change: Ignore `tabindex="-1"` on focusable fields inside hidden containers. Props @johnfoliot.
+* Change: Update minimum PHP version to 8.1.
+* Change: Update minimum WP version to 6.7.
 
 = 2.4.6 =
 
