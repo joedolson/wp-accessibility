@@ -106,7 +106,23 @@
 			<button type="button" tabindex="3">Button with tabindex</button>
 			<input type="text" name="tabindex-field" aria-label="Field with tabindex" tabindex="5">
 			<!-- Intentionally hidden element: tabindex is kept. -->
-			<a href="/hidden/" tabindex="-1" aria-hidden="true">Hidden link</a>
+			<a id="tabindex-aria-hidden" href="/hidden/" tabindex="-1" aria-hidden="true">Hidden link</a>
+			<button id="tabindex-hidden" type="button" tabindex="-1" hidden>Hidden button</button>
+			<button id="tabindex-inert" type="button" tabindex="-1" inert>Inert button</button>
+			<div hidden>
+				<div><button id="tabindex-hidden-parent" type="button" tabindex="-1">Hidden parent</button></div>
+				<button id="tabindex-hidden-positive" type="button" tabindex="2">Hidden positive tabindex</button>
+			</div>
+			<div inert>
+				<div><button id="tabindex-inert-parent" type="button" tabindex="-1">Inert parent</button></div>
+			</div>
+			<div aria-hidden="true">
+				<div aria-hidden="false"><button id="tabindex-aria-hidden-parent" type="button" tabindex="-1">Aria-hidden ancestor</button></div>
+			</div>
+			<div aria-hidden="false">
+				<button id="tabindex-aria-visible-parent" type="button" tabindex="-1">Aria-visible parent</button>
+			</div>
+			<button id="tabindex-visible-negative" type="button" tabindex="-1">Visible negative tabindex</button>
 			<!-- Elements that look interactive but are not focusable: tabindex="0" is added. -->
 			<div role="button">Fake button</div>
 			<a role="button">Anchor button without href</a>

@@ -300,9 +300,13 @@
 				let skip = false;
 				// Check for intentionally hidden elements with tabindex of -1.
 				if ( el.hasAttribute('tabindex') && tabindex === '-1' ) {
+					// Skip elements that are intentionally hidden from accessibility tree.
 					let hasAriaHidden = el.getAttribute('aria-hidden');
 					let hasHidden = el.hasAttribute('hidden');
-					if ( hasAriaHidden === 'true' || hasHidden ) {
+					let parentHidden = el.closest('[hidden]');
+					let parentInert = el.closest('[inert]');
+					let parentAriaHidden = el.closest('[aria-hidden="true"]');
+					if ( hasAriaHidden === 'true' || hasHidden || parentHidden || parentInert || parentAriaHidden ) {
 						skip = true;
 					}
 				}

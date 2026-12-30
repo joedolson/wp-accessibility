@@ -108,13 +108,34 @@ test.describe( 'WP Accessibility front end', () => {
 					if ( ! el.hasAttribute( 'tabindex' ) ) {
 						return false;
 					}
-					const hidden = el.getAttribute( 'aria-hidden' ) === 'true' || el.hasAttribute( 'hidden' );
+					const hidden = el.closest( '[hidden], [inert], [aria-hidden="true"]' );
 					return ! ( el.getAttribute( 'tabindex' ) === '-1' && hidden );
 				} )
 				.map( ( el ) => el.outerHTML.slice( 0, 120 ) )
 		);
 
 		expect( remaining ).toEqual( [] );
+	} );
+
+	test( 'preserves negative tabindex on intentionally hidden controls and their descendants', async ( { page } ) => {
+		for ( const id of [
+			'tabindex-aria-hidden',
+			'tabindex-hidden',
+			'tabindex-inert',
+			'tabindex-hidden-parent',
+			'tabindex-inert-parent',
+			'tabindex-aria-hidden-parent',
+		] ) {
+			await expect( page.locator( `#${ id }` ) ).toHaveAttribute( 'tabindex', '-1' );
+		}
+
+		for ( const id of [
+			'tabindex-hidden-positive',
+			'tabindex-aria-visible-parent',
+			'tabindex-visible-negative',
+		] ) {
+			await expect( page.locator( `#${ id }` ) ).not.toHaveAttribute( 'tabindex' );
+		}
 	} );
 
 	test( 'makes fake buttons and links keyboard focusable', async ( { page } ) => {
